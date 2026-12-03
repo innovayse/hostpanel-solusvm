@@ -31,7 +31,7 @@ public sealed class SolusReadTests
 
         Assert.Equal(PanelOperationOutcome.Succeeded, result.Outcome);
         Assert.Equal(new[] { "11", "12" }, result.Value!.Select(plan => plan.Name).ToArray());
-        Assert.Equal(new[] { "Small", "Large" }, result.Value.Select(plan => plan.DisplayName).ToArray());
+        Assert.Equal(new[] { "Small", "Large" }, result.Value!.Select(plan => plan.DisplayName).ToArray());
         var small = result.Value[0];
         Assert.Equal(1, small.CpuCores);
         Assert.Equal(1073741824L, small.MemoryBytes);
