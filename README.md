@@ -110,8 +110,22 @@ dotnet test --no-build
 
 Read `rules/` before changing anything. Releases are described in `rules/plugin.md`.
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mockups of this plugin's own Hostpanel screens: the settings, the plugin's features
+and the server list. Only generic example data is shown.
+
 ## Brand assets
 
-Not yet in the repository: `src/Innovayse.Hostpanel.Plugins.SolusVm/assets/icon.png`, `design/solusvm-*.svg` and
-`screenshots/solusvm-*.webp` must be made from the vendor's official brand assets before the first release; the listing
-tests and the package step of CI fail until they exist.
+The SolusVM name and logo belong to their owner and are used here only to identify the service this plugin connects to;
+they are not licensed under this repository's license. The logo and the square app icon are the files the vendor serves
+from its own website https://www.solus.io/ (https://solusvm.com/ redirects there), taken unaltered:
+
+- https://www.solus.io/wp-content/uploads/2026/11/Solus.svg (the site header logo, shown unaltered in the pictures)
+- https://www.solus.io/wp-content/uploads/2026/11/android-chrome-512x512-1-300x300.png (the site's square app icon, kept
+  unaltered as `src/Innovayse.Hostpanel.Plugins.SolusVm/assets/icon.png`)
+
+The design sources in `design/` use the logo's path data and colors character for character inside a nested `<svg>` that
+only sets position and size, and the cover and the screenshots are rendered from them at 1600 by 1000. `BrandAssetsTests`
+pins the path data, the colors and the icon bytes.
