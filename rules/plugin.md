@@ -12,6 +12,7 @@ published by Innovayse. The plugin contract is the `Hostpanel.Sdk` NuGet package
 ```
 src/Innovayse.Hostpanel.Plugins.SolusVm/
   plugin.json                  the manifest the host reads
+  assets/icon.png              the vendor's square app icon, unaltered (the manifest names it); it ships in the package
   Domain/                      pure rules and value types: ids, names, status words, the service marker, user data, error classification, results
     Enums/                     the enums, with explicit values
     Exceptions/                the one exception for an answer that leaves the outcome unknown
@@ -56,6 +57,12 @@ creates the plugin and the plugin has to compose itself. `Architecture/LayerDepe
   that follows it.
 - **No external product names other than the vendor's, no internal system names and no real server data** in code,
   comments, fixtures or documentation.
+
+## Package contents and brand assets
+
+The package holds exactly the plugin assembly, `plugin.json`, `CHANGELOG.md`, `assets/icon.png` and the `screenshots/*.webp`
+images (rendered from `design/*.svg`). CI and `release.yml` count the staged files and fail on any other. The logo is the
+vendor's own, unaltered; `BrandAssetsTests` pins it (see the README, Brand assets).
 
 ## Signing and release
 
