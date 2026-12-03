@@ -27,14 +27,19 @@ public sealed class BrandAssetsTests
         "solusvm-3-servers.svg",
     ];
 
-    /// <summary>Reads the logo paths of an SVG file: the fill and the path data of each path, in order.</summary>
+    /// <summary>
+    /// Reads the logo paths of an SVG file: the fill and the path data of each path inside a nested <c>svg</c> element
+    /// (the logo; a design's own shapes sit directly in the root), in order.
+    /// </summary>
     /// <param name="path">The file.</param>
     /// <returns>The fill and path data of each path.</returns>
     private static List<(string Fill, string Data)> LogoPaths(string path)
     {
         // XDocument.Load refuses a DTD by default, so the file cannot pull in anything external.
-        return XDocument.Load(path).Descendants()
-            .Where(element => element.Name.LocalName == "path" && element.Attribute("fill") is not null)
+        var document = XDocument.Load(path);
+        return document.Descendants()
+            .Where(element => element.Name.LocalName == "path" && element.Attribute("fill") is not null
+                && element.Ancestors().Any(ancestor => ancestor.Name.LocalName == "svg" && ancestor != document.Root))
             .Select(element => (element.Attribute("fill")!.Value, element.Attribute("d")?.Value ?? string.Empty))
             .ToList();
     }
