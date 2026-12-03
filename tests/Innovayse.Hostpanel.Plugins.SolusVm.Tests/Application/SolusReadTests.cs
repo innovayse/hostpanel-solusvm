@@ -32,7 +32,7 @@ public sealed class SolusReadTests
         Assert.Equal(PanelOperationOutcome.Succeeded, result.Outcome);
         Assert.Equal(new[] { "11", "12" }, result.Value!.Select(plan => plan.Name).ToArray());
         Assert.Equal(new[] { "Small", "Large" }, result.Value!.Select(plan => plan.DisplayName).ToArray());
-        var small = result.Value[0];
+        var small = result.Value![0];
         Assert.Equal(1, small.CpuCores);
         Assert.Equal(1073741824L, small.MemoryBytes);
         Assert.Equal(20L * 1024 * 1024 * 1024, small.DiskBytes);
@@ -64,7 +64,7 @@ public sealed class SolusReadTests
         Assert.Equal("3", first.Id);
         Assert.Equal("Sample City", first.Name);
         Assert.Equal(new[] { "11", "12" }, first.AvailablePlans!.ToArray());
-        Assert.Equal(2, result.Value.Count);
+        Assert.Equal(2, result.Value!.Count);
     }
 
     /// <summary>
