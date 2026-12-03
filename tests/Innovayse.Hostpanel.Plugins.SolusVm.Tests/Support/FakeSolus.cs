@@ -178,15 +178,27 @@ internal sealed class FakeSolus : HttpMessageHandler
 
         if (Override?.Invoke(recorded) is { } forced)
         {
-            return forced;
+            return Belonging(request, forced);
         }
 
         if (recorded.Authorization != "Bearer " + Token)
         {
-            return Error(HttpStatusCode.Unauthorized);
+            return Belonging(request, Error(HttpStatusCode.Unauthorized));
         }
 
-        return Route(recorded);
+        return Belonging(request, Route(recorded));
+    }
+
+    /// <summary>
+    /// Tells an answer which request it belongs to, as a real transport does, so the client can check where it came from.
+    /// </summary>
+    /// <param name="request">The request.</param>
+    /// <param name="answer">The answer.</param>
+    /// <returns>The same answer.</returns>
+    private static HttpResponseMessage Belonging(HttpRequestMessage request, HttpResponseMessage answer)
+    {
+        answer.RequestMessage ??= request;
+        return answer;
     }
 
     /// <summary>
