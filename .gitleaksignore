@@ -1,0 +1,2 @@
+# gitleaks false positives, reviewed: test fixtures with synthetic or documented sample values, PEM marker strings, format samples and character alphabets. No live credential.
+ec967f426f5e18f37771d29430308574fd6ef16d:tests/Innovayse.Hostpanel.Plugins.SolusVm.Tests/Support/FakeSolus.cs:generic-api-key:25
